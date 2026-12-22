@@ -27,7 +27,7 @@ sources:
     id: "https://github.com/theslyprofessor/qec-33-11-7-lean4"
     type: "original-proof"
     location: "Challenge.lean and Solution.lean"
-    relationship: "formalizes"
+    relationship: "other"
     author_endorsement: "participated"
     note: "Author ORCID 0009-0006-0839-4667. Pure-kernel Lean 4.36.0 formalization proving H * H^dagger = 0 mod GF(4), exact rank 11, purity and d >= 7 via omega^2-constacyclic orbit reduction to 4,611 canonical orbits + balanced BST rfl certificate, and explicit weight-7 logical witness proving d = 7, strictly beating live codetables.de 6 -> 7 (WORLD_FIRST_UNTOUCHED)."
   - title: "Quantum Error Correction via Codes over GF(4)"
