@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
+type: software
+title: "qec-33-11-7-lean4: Machine-Checked Pure-Kernel Lean 4 Proof of the [[33, 11, 7]]_2 Quantum Stabilizer Code"
+version: "1.0.0"
+date-released: "2026-12-22"
+license: MIT
+repository-code: "https://github.com/theslyprofessor/qec-33-11-7-lean4"
+authors:
+  - family-names: "Tiruviluamala"
+    given-names: "Nakul"
+    affiliation: "Southwestern College"
+    orcid: "https://orcid.org/0009-0006-0839-4667"
+keywords:
+  - "Lean 4"
+  - "Mathlib"
+  - "quantum error correction"
+  - "stabilizer codes"
+  - "GF(4) Hermitian self-orthogonal codes"
+  - "quasi-twisted codes"

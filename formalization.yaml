@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lean 4 pure-kernel proof of the [[33, 11, 7]]_2 quantum stabilizer code"
+  description: "Self-contained Lean 4.36.0 + Mathlib pure-kernel formalization (zero sorry, zero admit, zero native_decide, standard axioms only) certifying a pure GF(4)-linear Hermitian self-orthogonal [[33, 11, 7]]_2 quantum stabilizer code (1-generator 3-quasi-twisted, x^11 - omega^2) that strictly improves Markus Grassl's live codetables.de lower bound from d_LB = 6 to d = 7 (WORLD_FIRST_UNTOUCHED). Proves H * H^dagger = 0 over GF(4), exact GF(4)-rank 11 (k = 11 logical qubits), purity and d >= 7 via omega^2-constacyclic orbit reduction to 4,611 canonical orbits verified by a balanced BST rfl certificate, and an explicit weight-7 logical witness in C^perp_H \\ C establishing exact distance d = 7."
+  authors:
+    - "Nakul Tiruviluamala"
+  license: "MIT"
+  responsible_maintainers:
+    - "Nakul Tiruviluamala"
+
+classification:
+  arxiv:
+    - "quant-ph"
+    - "cs.IT"
+    - "math.CO"
+  msc2020:
+    - "81P73"
+    - "94B05"
+    - "94B15"
+
+sources:
+  - title: "Original pure-kernel Lean 4 proof of the pure [[33, 11, 7]]_2 GF(4)-linear Hermitian quantum stabilizer code (strictly beating codetables.de d_LB = 6 -> 7, WORLD_FIRST_UNTOUCHED)"
+    authors:
+      - "Nakul Tiruviluamala"
+    id: "https://github.com/theslyprofessor/qec-33-11-7-lean4"
+    type: "original-proof"
+    location: "Challenge.lean and Solution.lean"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: "Author ORCID 0009-0006-0839-4667. Pure-kernel Lean 4.36.0 formalization proving H * H^dagger = 0 mod GF(4), exact rank 11, purity and d >= 7 via omega^2-constacyclic orbit reduction to 4,611 canonical orbits + balanced BST rfl certificate, and explicit weight-7 logical witness proving d = 7, strictly beating live codetables.de 6 -> 7 (WORLD_FIRST_UNTOUCHED)."
+  - title: "Quantum Error Correction via Codes over GF(4)"
+    authors:
+      - "A. R. Calderbank"
+      - "E. M. Rains"
+      - "P. W. Shor"
+      - "N. J. A. Sloane"
+    id: "IEEE Trans. Inform. Theory 44 (1998), 1369-1387"
+    type: "article"
+    location: "Theorem 2 (GF(4)-linear Hermitian self-orthogonal stabilizer construction)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Background source for the correspondence between GF(4)-linear Hermitian self-orthogonal [n, (n - k)/2] codes with dual minimum distance d and pure [[n, k, d]]_2 quantum stabilizer codes."
+  - title: "Bounds on the minimum distance of linear codes and quantum codes"
+    authors:
+      - "Markus Grassl"
+    id: "https://codetables.de"
+    type: "web post"
+    location: "Quantum codes over GF(2), n = 33, k = 11 (live benchmark table)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Live benchmark table for binary quantum stabilizer codes; for [[33, 11, d]]_2 the live codetables.de lower bound is d_LB = 6, strictly improved to d = 7 by the code certified here."
+
+status:
+  scope: "Proves all six compared theorems (QEC33_11_7.hermitian_self_orthogonal, QEC33_11_7.stabilizer_full_rank, QEC33_11_7.dual_min_distance_ge_seven, QEC33_11_7.logical_min_distance_ge_seven, QEC33_11_7.witness_exact_distance_seven, QEC33_11_7.quantum_code_33_11_7_parameters) in Solution.lean without importing Challenge.lean, using only [propext, Classical.choice, Quot.sound] with zero sorry and zero native_decide."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "QEC33_11_7.hermitian_self_orthogonal"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "QEC33_11_7.stabilizer_full_rank"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "QEC33_11_7.dual_min_distance_ge_seven"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "QEC33_11_7.logical_min_distance_ge_seven"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "QEC33_11_7.witness_exact_distance_seven"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "QEC33_11_7.quantum_code_33_11_7_parameters"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+review:
+  status: "unreviewed"
+  notes: "Not independently peer-reviewed."
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: "AI agents assisted with code search, Lean 4 pure-kernel BST certificate generation, tactic proof engineering, and Palomar repository packaging. The author (ORCID 0009-0006-0839-4667) directed the mathematical construction and proof architecture, reviewed all definitions, theorem statements, and citations, and verified the final Lean 4 kernel build and axiom audit."

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "QEC33_11_7.hermitian_self_orthogonal",
+    "QEC33_11_7.stabilizer_full_rank",
+    "QEC33_11_7.dual_min_distance_ge_seven",
+    "QEC33_11_7.logical_min_distance_ge_seven",
+    "QEC33_11_7.witness_exact_distance_seven",
+    "QEC33_11_7.quantum_code_33_11_7_parameters"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
