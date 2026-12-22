@@ -10,7 +10,7 @@ import Mathlib.Tactic.Push
 import Mathlib.Data.Finset.Max
 
 /-!
-# Exact Machine-Checked Quantum Stabilizer Code Parameters for the World-First `[[33, 11, 7]]_2` Code
+# Exact Machine-Checked Quantum Stabilizer Code Parameters for a Pure `[[33, 11, 7]]_2` Code
 
 Self-contained Lean 4.36.0 + Mathlib proof (zero `sorry`, zero `admit`, zero `native_decide`,
 standard axioms `[propext, Classical.choice, Quot.sound]` only) of:
@@ -205,7 +205,7 @@ end GF4
         (Nat.add_comm 11 i.val ▸ Nat.add_lt_add_right (Nat.lt_of_not_ge h) 11)⟩
 
 /-- The `11 × 33` `GF(4)` stabilizer generator matrix `H = [I_11 | A_1 | A_2]` of the
-world-first `[[33, 11, 7]]_2` quantum stabilizer code. -/
+pure `[[33, 11, 7]]_2` quantum stabilizer code. -/
 @[expose] public def H (i : Fin 11) (c : Fin 33) : GF4 :=
   if h0 : c.val < 11 then
     if i.val = c.val then .one else .zero

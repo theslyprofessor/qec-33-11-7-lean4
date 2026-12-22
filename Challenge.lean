@@ -4,11 +4,10 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Fintype.BigOperators
 
 /-!
-# Exact Machine-Checked Quantum Stabilizer Code Parameters for the World-First `[[33, 11, 7]]_2` Code
+# Exact Machine-Checked Quantum Stabilizer Code Parameters for a Pure `[[33, 11, 7]]_2` Code
 
-We formalize the pure `GF(4)`-linear Hermitian self-orthogonal `[[33, 11, 7]]_2` quantum
-stabilizer code (1-generator 3-quasi-twisted, `x^11 - ω^2`, strictly beating Markus Grassl's
-live `codetables.de` lower bound `d_LB = 6 → 7`), proving:
+We formalize an explicit pure `GF(4)`-linear Hermitian self-orthogonal `[[33, 11, 7]]_2`
+quantum stabilizer code (1-generator 3-quasi-twisted, `x^11 - ω^2`), proving:
 
 1. `QEC33_11_7.hermitian_self_orthogonal`: exact `GF(4)` Hermitian self-orthogonality
    `H · H† = 0` (`∀ i j : Fin 11, ∑ c : Fin 33, H i c * conj (H j c) = 0`).
@@ -127,7 +126,7 @@ end GF4
         (Nat.add_comm 11 i.val ▸ Nat.add_lt_add_right (Nat.lt_of_not_ge h) 11)⟩
 
 /-- The `11 × 33` `GF(4)` stabilizer generator matrix `H = [I_11 | A_1 | A_2]` of the
-world-first `[[33, 11, 7]]_2` quantum stabilizer code. -/
+pure `[[33, 11, 7]]_2` quantum stabilizer code. -/
 @[expose] public def H (i : Fin 11) (c : Fin 33) : GF4 :=
   if h0 : c.val < 11 then
     if i.val = c.val then .one else .zero

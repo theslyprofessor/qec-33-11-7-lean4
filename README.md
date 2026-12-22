@@ -1,8 +1,8 @@
 # qec-33-11-7-lean4: Machine-Checked Pure-Kernel Lean 4 Proof of the `[[33, 11, 7]]_2` Quantum Stabilizer Code
 
-Self-contained Lean `4.36.0` + Mathlib pure-kernel formalization (zero `sorry`, zero `admit`, zero `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only) certifying a pure `GF(4)`-linear Hermitian self-orthogonal **`[[33, 11, 7]]_2`** quantum stabilizer code.
+Self-contained Lean `4.36.0` + Mathlib pure-kernel formalization (zero `sorry`, zero `admit`, zero `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only) certifying an explicit pure `GF(4)`-linear Hermitian self-orthogonal **`[[33, 11, 7]]_2`** quantum stabilizer code.
 
-Relative to Markus Grassl's live benchmark table at [`codetables.de`](https://codetables.de), this code strictly improves the best known binary quantum stabilizer code lower bound at `(n, k) = (33, 11)` from `d_LB = 6` to **`d = 7`** (`WORLD_FIRST_UNTOUCHED`).
+All six compared theorems mechanically verify Hermitian self-orthogonality, full `GF(4)`-rank `11` (`k = 11` logical qubits), purity and dual minimum distance `d >= 7`, and an explicit weight-`7` logical operator establishing exact minimum distance `d = 7`.
 
 ## Code Construction
 
@@ -44,7 +44,7 @@ All six public theorems are declared in `Challenge.lean` and proved in `Solution
 ## References
 
 1. **A. R. Calderbank, E. M. Rains, P. W. Shor, and N. J. A. Sloane (1998)**, *Quantum Error Correction via Codes over GF(4)*, IEEE Trans. Inform. Theory 44 (1998), 1369-1387.
-2. **Markus Grassl**, *Bounds on the minimum distance of linear codes and quantum codes*, [`https://codetables.de`](https://codetables.de) (live benchmark table for binary quantum stabilizer codes; `[[33, 11, d]]_2` lower bound `d_LB = 6`, improved to `d = 7` here).
+2. **Markus Grassl**, *Bounds on the minimum distance of linear codes and quantum codes*, [`https://codetables.de`](https://codetables.de) (background reference table compiling known parameter bounds for binary quantum stabilizer codes).
 
 ## Verification
 
