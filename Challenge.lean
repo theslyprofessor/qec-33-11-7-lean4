@@ -119,9 +119,12 @@ end GF4
 /-- `i`-th `ω^2`-constacyclic right shift of an 11-element block `g`. -/
 @[expose] public def constacyclicEntry (g : Fin 11 → GF4) (i j : Fin 11) : GF4 :=
   if h : i.val ≤ j.val then
-    g ⟨j.val - i.val, by omega⟩
+    g ⟨j.val - i.val, Nat.lt_of_le_of_lt (Nat.sub_le j.val i.val) j.isLt⟩
   else
-    GF4.w2 * g ⟨j.val + 11 - i.val, by omega⟩
+    GF4.w2 * g ⟨j.val + 11 - i.val,
+      Nat.sub_lt_left_of_lt_add
+        (Nat.le_trans (Nat.le_of_lt i.isLt) (Nat.le_add_left 11 j.val))
+        (Nat.add_comm 11 i.val ▸ Nat.add_lt_add_right (Nat.lt_of_not_ge h) 11)⟩
 
 /-- The `11 × 33` `GF(4)` stabilizer generator matrix `H = [I_11 | A_1 | A_2]` of the
 world-first `[[33, 11, 7]]_2` quantum stabilizer code. -/
@@ -129,9 +132,9 @@ world-first `[[33, 11, 7]]_2` quantum stabilizer code. -/
   if h0 : c.val < 11 then
     if i.val = c.val then .one else .zero
   else if h1 : c.val < 22 then
-    constacyclicEntry genBlock1 i ⟨c.val - 11, by omega⟩
+    constacyclicEntry genBlock1 i ⟨c.val - 11, Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt h0) h1⟩
   else
-    constacyclicEntry genBlock2 i ⟨c.val - 22, by omega⟩
+    constacyclicEntry genBlock2 i ⟨c.val - 22, Nat.sub_lt_left_of_lt_add (Nat.le_of_not_lt h1) c.isLt⟩
 
 /-- Hamming weight of a `GF(4)^33` vector. -/
 @[expose] public def hammingWeight (v : Fin 33 → GF4) : ℕ :=
